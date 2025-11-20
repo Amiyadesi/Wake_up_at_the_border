@@ -1,0 +1,119 @@
+[gd_scene load_steps=17 format=3 uid="uid://cyhvu2g1623xc"]
+
+[ext_resource type="Texture2D" uid="uid://cv8uejyqknt1o" path="res://assets/trap/Spike_B.png" id="1_gsis5"]
+[ext_resource type="Script" uid="uid://dacpkw6dppcqr" path="res://scenes/game/stage_organ/spike.gd" id="1_sdi1p"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sdi1p"]
+size = Vector2(29.5, 5.5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3cm8n"]
+atlas = ExtResource("1_gsis5")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sl7l6"]
+atlas = ExtResource("1_gsis5")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a4rqw"]
+atlas = ExtResource("1_gsis5")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p8o0v"]
+atlas = ExtResource("1_gsis5")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g7rn5"]
+atlas = ExtResource("1_gsis5")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gmtke"]
+atlas = ExtResource("1_gsis5")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1qgb1"]
+atlas = ExtResource("1_gsis5")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4xqq3"]
+atlas = ExtResource("1_gsis5")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hf6rd"]
+atlas = ExtResource("1_gsis5")
+region = Rect2(256, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4kxed"]
+atlas = ExtResource("1_gsis5")
+region = Rect2(288, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sdi1p"]
+atlas = ExtResource("1_gsis5")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8o8ce"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3cm8n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sl7l6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a4rqw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p8o0v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g7rn5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gmtke")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1qgb1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4xqq3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hf6rd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4kxed")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sdi1p")
+}],
+"loop": false,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gispb"]
+size = Vector2(28.5, 7.5)
+
+[node name="spike" type="StaticBody2D"]
+scale = Vector2(2, 2)
+script = ExtResource("1_sdi1p")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-0.5, 3)
+shape = SubResource("RectangleShape2D_sdi1p")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_8o8ce")
+frame = 10
+frame_progress = 1.0
+
+[node name="Area2D" type="Area2D" parent="."]
+position = Vector2(0, 15.5)
+collision_layer = 0
+collision_mask = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(-0.25, -6.75)
+shape = SubResource("RectangleShape2D_gispb")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

@@ -1,0 +1,110 @@
+[gd_scene load_steps=20 format=3 uid="uid://8det2hy64gms"]
+
+[ext_resource type="Script" path="res://scenes/game/stage_organ/weather_rain.gd" id="1_iagqg"]
+[ext_resource type="Texture2D" uid="uid://cgye84b113mkf" path="res://assets/Effect/rain_drop.png" id="5_vg3sw"]
+[ext_resource type="Texture2D" uid="uid://ulp6mq0l2q2i" path="res://assets/Effect/splash.png" id="6_vg3sw"]
+
+[sub_resource type="Gradient" id="Gradient_iagqg"]
+colors = PackedColorArray(0, 0, 0, 0, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_vg3sw"]
+gradient = SubResource("Gradient_iagqg")
+
+[sub_resource type="Curve" id="Curve_vg3sw"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_q7f88"]
+_limits = [0.0, 4.0, 0.0, 1.0]
+_data = [Vector2(0.0588235, 1.25843), 0.0, 0.0, 0, 0, Vector2(1, 2.83146), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_cpcuk"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveXYZTexture" id="CurveXYZTexture_n1mba"]
+curve_x = SubResource("Curve_vg3sw")
+curve_y = SubResource("Curve_q7f88")
+curve_z = SubResource("Curve_cpcuk")
+
+[sub_resource type="Curve" id="Curve_v2l80"]
+_limits = [0.0, 3.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_rmm02"]
+_limits = [0.0, 3.0, 0.0, 1.0]
+_data = [Vector2(0.0147059, 1.01124), 0.0, 0.0, 0, 0, Vector2(1, 1.82022), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_keojd"]
+_limits = [0.0, 3.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveXYZTexture" id="CurveXYZTexture_obksj"]
+curve_x = SubResource("Curve_v2l80")
+curve_y = SubResource("Curve_rmm02")
+curve_z = SubResource("Curve_keojd")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_n1mba"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(960, 1, 1)
+direction = Vector3(0, 1, 0)
+spread = 2.0
+initial_velocity_min = 400.0
+initial_velocity_max = 1000.0
+scale_curve = SubResource("CurveXYZTexture_n1mba")
+scale_over_velocity_curve = SubResource("CurveXYZTexture_obksj")
+color = Color(0.784314, 0.858824, 0.894118, 1)
+color_initial_ramp = SubResource("GradientTexture1D_vg3sw")
+
+[sub_resource type="Gradient" id="Gradient_q7f88"]
+offsets = PackedFloat32Array(0, 0.427273, 1)
+colors = PackedColorArray(1, 1, 1, 0.85098, 1, 1, 1, 0.85098, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_cpcuk"]
+gradient = SubResource("Gradient_q7f88")
+
+[sub_resource type="Curve" id="Curve_s1kal"]
+_data = [Vector2(0.0808824, 0.0449438), 0.0, 0.0, 0, 0, Vector2(0.985294, 0), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_v2l80"]
+curve = SubResource("Curve_s1kal")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_rmm02"]
+particle_flag_disable_z = true
+emission_shape_offset = Vector3(1, 0, 0)
+emission_shape = 3
+emission_box_extents = Vector3(30, 0, 0)
+direction = Vector3(0, -1, 0)
+initial_velocity_min = 250.0
+initial_velocity_max = 350.0
+gravity = Vector3(0, 980, 0)
+scale_curve = SubResource("CurveTexture_v2l80")
+color = Color(1, 1, 1, 0.588235)
+color_ramp = SubResource("GradientTexture1D_cpcuk")
+
+[node name="WeatherRain" type="CanvasLayer"]
+script = ExtResource("1_iagqg")
+
+[node name="rainParticles" type="GPUParticles2D" parent="."]
+position = Vector2(960, 1)
+amount = 3000
+amount_ratio = 0.162
+texture = ExtResource("5_vg3sw")
+process_material = SubResource("ParticleProcessMaterial_n1mba")
+
+[node name="splashParticles" type="GPUParticles2D" parent="."]
+position = Vector2(832, 791)
+scale = Vector2(0.5, 0.5)
+emitting = false
+amount = 10
+amount_ratio = 0.4507
+texture = ExtResource("6_vg3sw")
+lifetime = 0.4
+explosiveness = 0.9
+process_material = SubResource("ParticleProcessMaterial_rmm02")

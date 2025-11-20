@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3 uid="uid://bekrnk0wy7ymb"]
+
+[ext_resource type="Script" uid="uid://p1va6ftn7iaa" path="res://scenes/player/canying.gd" id="1_aaxaq"]
+
+[node name="Canying" type="AnimatedSprite2D"]
+self_modulate = Color(50, 50, 50, 0.07)
+script = ExtResource("1_aaxaq")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.1
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

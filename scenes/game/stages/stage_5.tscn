@@ -1,0 +1,350 @@
+[gd_scene load_steps=32 format=3 uid="uid://dd37k351lv05v"]
+
+[ext_resource type="PackedScene" uid="uid://b8d1p2nql8j7r" path="res://scenes/game/stage_organ/parallax_background.tscn" id="1_bg"]
+[ext_resource type="Script" uid="uid://cr6m6pxi84nw1" path="res://scenes/game/stages/stage_5.gd" id="1_dy653"]
+[ext_resource type="AudioStream" uid="uid://cpsli11s42sfu" path="res://assets/Mp3/beforefight.mp3" id="2_6a5gs"]
+[ext_resource type="Texture2D" uid="uid://dwtiidtrhighx" path="res://assets/Legacy-Fantasy - High Forest 2.3/Background/PNG/Background layers/Layer_0011_0.png" id="3_64wnm"]
+[ext_resource type="Texture2D" uid="uid://cxqs3j78oh7qy" path="res://assets/Legacy-Fantasy - High Forest 2.3/Background/PNG/Background layers/Layer_0010_1.png" id="4_n3ypn"]
+[ext_resource type="Texture2D" uid="uid://cmjpx8hv14fml" path="res://assets/Legacy-Fantasy - High Forest 2.3/Background/PNG/Background layers/Layer_0009_2.png" id="5_tiqhl"]
+[ext_resource type="Texture2D" uid="uid://b7po2oykukumk" path="res://assets/Legacy-Fantasy - High Forest 2.3/Background/PNG/Background layers/Layer_0008_3.png" id="6_gpekr"]
+[ext_resource type="Texture2D" uid="uid://dp7uxq2fus5kf" path="res://assets/Legacy-Fantasy - High Forest 2.3/Background/PNG/Background layers/Layer_0007_Lights.png" id="7_yicov"]
+[ext_resource type="Texture2D" uid="uid://xdh2pjkfo5qc" path="res://assets/Legacy-Fantasy - High Forest 2.3/Background/PNG/Background layers/Layer_0006_4.png" id="8_6a5gs"]
+[ext_resource type="Texture2D" uid="uid://ww25vh6h6mrc" path="res://assets/Legacy-Fantasy - High Forest 2.3/Background/PNG/Background layers/Layer_0005_5.png" id="9_266d1"]
+[ext_resource type="PackedScene" uid="uid://ckoi2bs7alwus" path="res://scenes/player/player.tscn" id="9_krcsg"]
+[ext_resource type="PackedScene" uid="uid://chmu1ki42ga8i" path="res://scenes/none_player_character/Boss/dream_boss.tscn" id="10_k5hb3"]
+[ext_resource type="Texture2D" uid="uid://beiuhvwfh7365" path="res://assets/Legacy-Fantasy - High Forest 2.3/Background/PNG/Background layers/Layer_0004_Lights.png" id="10_ndma3"]
+[ext_resource type="Texture2D" uid="uid://2mocn0qdquqb" path="res://assets/Legacy-Fantasy - High Forest 2.3/Background/PNG/Background layers/Layer_0003_6.png" id="11_urpod"]
+[ext_resource type="Texture2D" uid="uid://r5lbbvb86s1f" path="res://assets/Legacy-Fantasy - High Forest 2.3/Background/PNG/Background layers/Layer_0002_7.png" id="12_tgyi6"]
+[ext_resource type="Texture2D" uid="uid://t38djpbusmq" path="res://assets/Legacy-Fantasy - High Forest 2.3/Background/PNG/Background layers/Layer_0001_8.png" id="13_8s5el"]
+[ext_resource type="PackedScene" uid="uid://c8dj0klo2odvc" path="res://scenes/none_player_character/npc/npc.tscn" id="17_6a5gs"]
+[ext_resource type="Shader" uid="uid://celeu0mvojgro" path="res://scenes/game/screens/main_menu.gdshader" id="17_tiqhl"]
+[ext_resource type="Resource" uid="uid://b6dnlw6f2wi77" path="res://dialogue/stage5.dialogue" id="18_266d1"]
+[ext_resource type="PackedScene" uid="uid://bnyyp8me8vtjc" path="res://scenes/game/stage_organ/next_stage.tscn" id="18_gpekr"]
+[ext_resource type="Shader" uid="uid://cbyx033h2qkwr" path="res://scenes/game/stage_organ/weather_fog.gdshader" id="21_ndma3"]
+[ext_resource type="Shader" uid="uid://g63crcdhp2di" path="res://scenes/game/stage_organ/weather_fog2.gdshader" id="22_urpod"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c850b"]
+size = Vector2(4403.49, 13.7388)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gpekr"]
+shader = ExtResource("17_tiqhl")
+shader_parameter/shake_power = 1.0
+shader_parameter/shake_rate = 1.0
+shader_parameter/shake_speed = 5.0
+shader_parameter/shake_block_size = 30.5
+shader_parameter/shake_color_rate = 0.01
+
+[sub_resource type="Animation" id="Animation_gpekr"]
+resource_name = "start"
+length = 2.0
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"start_dialog"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_yicov"]
+_data = {
+&"start": SubResource("Animation_gpekr")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6a5gs"]
+size = Vector2(20, 1083)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_tgyi6"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_q7f88"]
+generate_mipmaps = false
+seamless = true
+seamless_blend_skirt = 0.229
+normalize = false
+noise = SubResource("FastNoiseLite_tgyi6")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8s5el"]
+shader = ExtResource("21_ndma3")
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_q7f88")
+shader_parameter/density = 0.25
+shader_parameter/speed = Vector2(0.02, 0.01)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_c850b"]
+shader = ExtResource("22_urpod")
+shader_parameter/strength = 10.0
+shader_parameter/alpha_p = 15.0
+
+[node name="Stage_5" type="Node2D" groups=["Can_Save"]]
+script = ExtResource("1_dy653")
+stream = ExtResource("2_6a5gs")
+
+[node name="ParallaxBackground" parent="." instance=ExtResource("1_bg")]
+
+[node name="SkyLayer" parent="ParallaxBackground" index="0"]
+modulate = Color(1, 0.439216, 1, 1)
+position = Vector2(0, -31)
+scale = Vector2(1.166, 1.166)
+motion_mirroring = Vector2(928, 0)
+
+[node name="Sprite2D" parent="ParallaxBackground/SkyLayer" index="0"]
+scale = Vector2(1.166, 1.166)
+texture = ExtResource("3_64wnm")
+
+[node name="SunLayer" parent="ParallaxBackground" index="1"]
+modulate = Color(1, 0.439216, 1, 1)
+position = Vector2(0, -31)
+scale = Vector2(1.166, 1.166)
+motion_mirroring = Vector2(928, 0)
+
+[node name="Sprite2D" parent="ParallaxBackground/SunLayer" index="0"]
+scale = Vector2(1.166, 1.166)
+texture = ExtResource("4_n3ypn")
+
+[node name="CloudsLayer" parent="ParallaxBackground" index="2"]
+modulate = Color(1, 0.439216, 1, 1)
+position = Vector2(0, -31)
+scale = Vector2(1.166, 1.166)
+motion_mirroring = Vector2(928, 0)
+
+[node name="Sprite2D" parent="ParallaxBackground/CloudsLayer" index="0"]
+scale = Vector2(1.166, 1.166)
+texture = ExtResource("5_tiqhl")
+
+[node name="TreesBackLayer" parent="ParallaxBackground" index="3"]
+modulate = Color(1, 0.439216, 1, 1)
+position = Vector2(0, -31)
+scale = Vector2(1.166, 1.166)
+motion_mirroring = Vector2(928, 0)
+
+[node name="Sprite2D" parent="ParallaxBackground/TreesBackLayer" index="0"]
+scale = Vector2(1.166, 1.166)
+texture = ExtResource("6_gpekr")
+
+[node name="TreesFrontLayer" parent="ParallaxBackground" index="4"]
+modulate = Color(1, 0.439216, 1, 1)
+position = Vector2(0, -31)
+scale = Vector2(1.166, 1.166)
+motion_mirroring = Vector2(928, 0)
+
+[node name="Sprite2D" parent="ParallaxBackground/TreesFrontLayer" index="0"]
+scale = Vector2(1.166, 1.166)
+texture = ExtResource("7_yicov")
+
+[node name="GroundLayer" parent="ParallaxBackground" index="5"]
+modulate = Color(1, 0.439216, 1, 1)
+position = Vector2(0, -31)
+scale = Vector2(1.166, 1.166)
+motion_mirroring = Vector2(928, 0)
+
+[node name="Sprite2D" parent="ParallaxBackground/GroundLayer" index="0"]
+scale = Vector2(1.166, 1.166)
+texture = ExtResource("8_6a5gs")
+
+[node name="GroundLayer2" type="ParallaxLayer" parent="ParallaxBackground"]
+modulate = Color(1, 0.439216, 1, 1)
+position = Vector2(0, -31)
+scale = Vector2(1.166, 1.166)
+motion_mirroring = Vector2(928, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/GroundLayer2"]
+scale = Vector2(1.166, 1.166)
+texture = ExtResource("9_266d1")
+centered = false
+
+[node name="GroundLayer3" type="ParallaxLayer" parent="ParallaxBackground"]
+modulate = Color(1, 0.439216, 1, 1)
+position = Vector2(0, -31)
+scale = Vector2(1.166, 1.166)
+motion_mirroring = Vector2(928, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/GroundLayer3"]
+scale = Vector2(1.166, 1.166)
+texture = ExtResource("10_ndma3")
+centered = false
+
+[node name="GroundLayer4" type="ParallaxLayer" parent="ParallaxBackground"]
+modulate = Color(1, 0.439216, 1, 1)
+position = Vector2(0, -31)
+scale = Vector2(1.166, 1.166)
+motion_mirroring = Vector2(928, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/GroundLayer4"]
+scale = Vector2(1.166, 1.166)
+texture = ExtResource("11_urpod")
+centered = false
+
+[node name="GroundLayer5" type="ParallaxLayer" parent="ParallaxBackground"]
+modulate = Color(1, 0.439216, 1, 1)
+position = Vector2(0, -31)
+scale = Vector2(1.166, 1.166)
+motion_mirroring = Vector2(928, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/GroundLayer5"]
+modulate = Color(0.3, 0.3, 0.5, 1)
+scale = Vector2(1.166, 1.166)
+texture = ExtResource("12_tgyi6")
+centered = false
+
+[node name="GroundLayer8" type="ParallaxLayer" parent="ParallaxBackground"]
+modulate = Color(1, 0.439216, 1, 1)
+position = Vector2(6, -48)
+scale = Vector2(1.166, 1.16)
+motion_mirroring = Vector2(928, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/GroundLayer8"]
+modulate = Color(2, 2, 2, 1)
+position = Vector2(-5.1458, -365.517)
+scale = Vector2(1.17206, 1.69172)
+texture = ExtResource("13_8s5el")
+centered = false
+
+[node name="GroundLayer7" type="ParallaxLayer" parent="ParallaxBackground"]
+modulate = Color(1, 0.439216, 1, 1)
+position = Vector2(0, -61)
+scale = Vector2(1.166, 1.166)
+motion_mirroring = Vector2(928, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/GroundLayer7"]
+modulate = Color(0.3, 0.3, 0.5, 1)
+position = Vector2(-23.1561, 0)
+scale = Vector2(1.166, 1.166)
+texture = ExtResource("12_tgyi6")
+centered = false
+
+[node name="Player" parent="." instance=ExtResource("9_krcsg")]
+position = Vector2(592, 922)
+max_energy = 18.0
+energy_recover_speed = 2.0
+can_defend = true
+can_double_jump = true
+can_fly_kick = true
+can_air_atk = true
+can_dash = true
+
+[node name="Attack" parent="Player/Body" index="3"]
+atk = 20.0
+
+[node name="EnergyProgressBar" parent="Player/Hud" index="1"]
+offset_left = 68.0
+offset_top = 73.0
+offset_right = 126.0
+offset_bottom = 113.0
+
+[node name="HealthProgressBar" parent="Player/Hud" index="2"]
+offset_left = 68.0
+offset_top = 27.0
+offset_right = 126.0
+offset_bottom = 67.0
+
+[node name="Health" parent="Player" index="4"]
+max_hp = 200.0
+hp_recover_speed = 4.0
+can_recover_hp = true
+
+[node name="Dream_Boss" parent="." instance=ExtResource("10_k5hb3")]
+position = Vector2(1315, 926)
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="."]
+position = Vector2(23, 228)
+scale = Vector2(4.00948, 0.680976)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3"]
+position = Vector2(1776.25, 1076.87)
+shape = SubResource("RectangleShape2D_c850b")
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="."]
+position = Vector2(687, 222)
+rotation = 1.5708
+scale = Vector2(4.00948, 0.680976)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D4"]
+position = Vector2(1776.25, 1076.87)
+shape = SubResource("RectangleShape2D_c850b")
+
+[node name="StaticBody2D5" type="StaticBody2D" parent="."]
+position = Vector2(3267, 261)
+rotation = 1.5708
+scale = Vector2(4.00948, 0.680976)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D5"]
+position = Vector2(1776.25, 1076.87)
+shape = SubResource("RectangleShape2D_c850b")
+
+[node name="Npc" parent="." instance=ExtResource("17_6a5gs")]
+process_mode = 3
+position = Vector2(171, -87)
+npc_id = "1"
+dialogue_resource = ExtResource("18_266d1")
+
+[node name="Npc2" parent="." instance=ExtResource("17_6a5gs")]
+position = Vector2(457, -125)
+npc_id = "2"
+dialogue_resource = ExtResource("18_266d1")
+dialogue_start = "stage5"
+
+[node name="ColorRect" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_gpekr")
+custom_minimum_size = Vector2(1920, 1080)
+offset_left = -1962.0
+offset_top = -101.0
+offset_right = -42.0
+offset_bottom = 979.0
+
+[node name="NextStage" parent="." instance=ExtResource("18_gpekr")]
+position = Vector2(4422, 833)
+
+[node name="ColorRect2" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_gpekr")
+custom_minimum_size = Vector2(1920, 1080)
+offset_left = 2528.0
+offset_top = -61.0
+offset_right = 4448.0
+offset_bottom = 1019.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_yicov")
+}
+autoplay = "start"
+
+[node name="Area2D" type="Area2D" parent="."]
+position = Vector2(880, 926)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, -531.5)
+shape = SubResource("RectangleShape2D_6a5gs")
+
+[node name="Fog" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_8s5el")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.560955, 0.560955, 0.560955, 0.466667)
+metadata/_edit_lock_ = true
+
+[node name="Fog3" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_c850b")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_lock_ = true
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+
+[editable path="ParallaxBackground"]
+[editable path="Player"]
+[editable path="Player/Body/Attack"]
+[editable path="Player/Health"]
+[editable path="Player/Laser"]

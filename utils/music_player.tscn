@@ -1,0 +1,97 @@
+[gd_scene load_steps=21 format=3 uid="uid://dlfutiqi1u8pl"]
+
+[ext_resource type="AudioStream" uid="uid://cf2qt3dw2roap" path="res://assets/SFX/07_human_atk_sword_1.wav" id="1_aidxo"]
+[ext_resource type="Script" uid="uid://bjy533fgy8gux" path="res://utils/music_player.gd" id="1_gifcd"]
+[ext_resource type="AudioStream" uid="uid://h2pwwhiivps2" path="res://assets/SFX/12_human_jump_1.wav" id="2_ra531"]
+[ext_resource type="AudioStream" uid="uid://da0ex0bfay7nn" path="res://assets/SFX/11_human_damage_2.wav" id="3_i1gqi"]
+[ext_resource type="AudioStream" uid="uid://uf6pej7y8lxt" path="res://assets/Audio/impactGlass_heavy_000.ogg" id="5_3qp3d"]
+[ext_resource type="AudioStream" uid="uid://gw0et8ywlepp" path="res://assets/Audio/impactTin_medium_000.ogg" id="6_joexm"]
+[ext_resource type="AudioStream" uid="uid://c45gkqd5qywx0" path="res://assets/SFX/14_human_death_spin.wav" id="8_ohvg2"]
+[ext_resource type="AudioStream" uid="uid://pjyko3nxhq15" path="res://assets/SFX/26_sword_hit_2.wav" id="9_aoqw1"]
+[ext_resource type="AudioStream" uid="uid://cyypsnnbje7by" path="res://assets/ut/00002b8b.wav" id="10_e78l4"]
+[ext_resource type="AudioStream" uid="uid://dcgcegmkbrwj2" path="res://assets/ut/00002ace.wav" id="10_t47g4"]
+[ext_resource type="AudioStream" uid="uid://c1gb5x5tggepi" path="res://assets/ut/00002ad8.wav" id="11_yd3a0"]
+[ext_resource type="AudioStream" uid="uid://bgnj4k3x8v00y" path="res://assets/ut/00002b8c.wav" id="12_4pekk"]
+[ext_resource type="AudioStream" uid="uid://gdfwmbpvxkgo" path="res://assets/ut/00002b9d.wav" id="13_raqbm"]
+[ext_resource type="AudioStream" uid="uid://bqoxsqa760jc7" path="res://assets/kick-hardstyle-149795.mp3" id="14_e78l4"]
+[ext_resource type="AudioStream" uid="uid://cqn66ufytj3v" path="res://assets/Audio/footstep_grass_000.ogg" id="15_3wumq"]
+[ext_resource type="AudioStream" uid="uid://c5w755ddrqy1c" path="res://assets/SFX/20_orc_special_atk.wav" id="15_n2hbd"]
+[ext_resource type="AudioStream" uid="uid://dvc6bdk7k8hw2" path="res://assets/SFX/15_human_dash_1.wav" id="16_hk3ky"]
+[ext_resource type="AudioStream" uid="uid://dv8y452tsxchc" path="res://assets/whoosh-effect-382717.mp3" id="18_nffcw"]
+[ext_resource type="AudioStream" uid="uid://d0hpercct8n4s" path="res://assets/Audio/impactPlank_medium_000.ogg" id="19_ac3s1"]
+[ext_resource type="AudioStream" uid="uid://h66kxojdqnij" path="res://assets/ut/00002acc.wav" id="20_l1ct7"]
+
+[node name="MusicPlayer" type="Node"]
+process_mode = 3
+script = ExtResource("1_gifcd")
+
+[node name="SFX" type="Node" parent="."]
+
+[node name="Attack" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource("1_aidxo")
+bus = &"SFX"
+
+[node name="Jump" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource("2_ra531")
+bus = &"SFX"
+
+[node name="Damaged" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource("3_i1gqi")
+bus = &"SFX"
+
+[node name="UIPress" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource("5_3qp3d")
+bus = &"SFX"
+
+[node name="UIFocus" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource("6_joexm")
+bus = &"SFX"
+
+[node name="Die" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource("8_ohvg2")
+bus = &"SFX"
+
+[node name="Hit" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource("9_aoqw1")
+
+[node name="Laser" type="AudioStreamPlayer" parent="SFX"]
+process_mode = 1
+stream = ExtResource("10_e78l4")
+
+[node name="ChangeScene" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource("10_t47g4")
+
+[node name="Save" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource("11_yd3a0")
+volume_db = -8.0
+
+[node name="Recover" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource("12_4pekk")
+
+[node name="Defend" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource("13_raqbm")
+volume_db = -20.0
+
+[node name="Kick" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource("14_e78l4")
+
+[node name="Landatk" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource("15_n2hbd")
+
+[node name="Dash" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource("16_hk3ky")
+
+[node name="Move" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource("15_3wumq")
+
+[node name="Air" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource("18_nffcw")
+
+[node name="Land" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource("19_ac3s1")
+
+[node name="Absorb" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource("20_l1ct7")
+
+[node name="BGMPlayer" type="AudioStreamPlayer" parent="."]
+bus = &"BGM"

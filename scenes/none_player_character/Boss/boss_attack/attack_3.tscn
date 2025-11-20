@@ -1,0 +1,213 @@
+[gd_scene load_steps=14 format=3 uid="uid://gvtmqjv4dsys"]
+
+[ext_resource type="Script" uid="uid://cl34yejpe4t0s" path="res://scenes/none_player_character/Boss/boss_attack/attack_3.gd" id="1_gla05"]
+[ext_resource type="Texture2D" uid="uid://ofhe6q8il7s7" path="res://assets/enemy/Golem/Armored/Golem_Armor_AttackC_FX.png" id="1_syohd"]
+[ext_resource type="PackedScene" uid="uid://c7alqo0bumt7" path="res://components/attack.tscn" id="2_gla05"]
+[ext_resource type="Shader" uid="uid://b8hs12otwd03x" path="res://scenes/none_player_character/Boss/boss_attack/attack_3.gdshader" id="4_s4rdg"]
+[ext_resource type="AudioStream" uid="uid://dr57k0kq05ox7" path="res://assets/ut/00002ad3.wav" id="5_b61tg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s4rdg"]
+size = Vector2(20, 5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b61tg"]
+size = Vector2(20, 5)
+
+[sub_resource type="Animation" id="Animation_n4bnn"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("1_syohd")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:vframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("AudioStreamPlayer2D:playing")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_myyqt"]
+resource_name = "start"
+length = 0.15
+loop_mode = 1
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("1_syohd")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:vframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0, 1, 2]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("AudioStreamPlayer2D:playing")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 1,
+"values": []
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_cygpv"]
+_data = {
+&"RESET": SubResource("Animation_n4bnn"),
+&"start": SubResource("Animation_myyqt")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_b61tg"]
+shader = ExtResource("4_s4rdg")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gla05"]
+atlas = ExtResource("1_syohd")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_myyqt"]
+particle_flag_disable_z = true
+emission_shape_offset = Vector3(0, 1, 0)
+gravity = Vector3(-98, 0, 0)
+scale_min = 4.0
+scale_max = 4.0
+color = Color(0, 0, 0.301961, 1)
+
+[node name="Area2D" type="Area2D"]
+process_mode = 1
+scale = Vector2(4, 4)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_gla05")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0, 0, 0.301961, 1)
+texture = ExtResource("1_syohd")
+hframes = 2
+vframes = 2
+
+[node name="Attack" parent="." instance=ExtResource("2_gla05")]
+atk = 20.0
+only_once = true
+
+[node name="AttackArea" parent="Attack" index="0"]
+collision_mask = 2
+
+[node name="CollisionShape2D" parent="Attack/AttackArea" index="0"]
+position = Vector2(0, -1.5)
+shape = SubResource("RectangleShape2D_s4rdg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -1.5)
+shape = SubResource("RectangleShape2D_b61tg")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_cygpv")
+}
+autoplay = "start"
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="."]
+material = SubResource("ShaderMaterial_b61tg")
+position = Vector2(0, -1)
+amount = 4
+texture = SubResource("AtlasTexture_gla05")
+lifetime = 0.2
+process_material = SubResource("ParticleProcessMaterial_myyqt")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_b61tg")
+volume_db = -10.0
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+
+[editable path="Attack"]

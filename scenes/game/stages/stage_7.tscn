@@ -1,0 +1,264 @@
+[gd_scene load_steps=25 format=3 uid="uid://ljsg5hmlmmca"]
+
+[ext_resource type="Script" uid="uid://xqre4ltgbylc" path="res://scenes/game/stages/stage_7.gd" id="1_okae6"]
+[ext_resource type="AudioStream" uid="uid://busnt32iqrc8u" path="res://assets/Mp3/絶望を断ち斬る者.mp3" id="2_dn6wp"]
+[ext_resource type="PackedScene" uid="uid://b8d1p2nql8j7r" path="res://scenes/game/stage_organ/parallax_background.tscn" id="2_r2t2q"]
+[ext_resource type="Texture2D" uid="uid://dwtiidtrhighx" path="res://assets/Legacy-Fantasy - High Forest 2.3/Background/PNG/Background layers/Layer_0011_0.png" id="3_pxijp"]
+[ext_resource type="Texture2D" uid="uid://cxqs3j78oh7qy" path="res://assets/Legacy-Fantasy - High Forest 2.3/Background/PNG/Background layers/Layer_0010_1.png" id="4_x4fae"]
+[ext_resource type="Texture2D" uid="uid://cmjpx8hv14fml" path="res://assets/Legacy-Fantasy - High Forest 2.3/Background/PNG/Background layers/Layer_0009_2.png" id="5_a3ivv"]
+[ext_resource type="Texture2D" uid="uid://b7po2oykukumk" path="res://assets/Legacy-Fantasy - High Forest 2.3/Background/PNG/Background layers/Layer_0008_3.png" id="6_edhmq"]
+[ext_resource type="Texture2D" uid="uid://dp7uxq2fus5kf" path="res://assets/Legacy-Fantasy - High Forest 2.3/Background/PNG/Background layers/Layer_0007_Lights.png" id="7_nbjja"]
+[ext_resource type="Texture2D" uid="uid://xdh2pjkfo5qc" path="res://assets/Legacy-Fantasy - High Forest 2.3/Background/PNG/Background layers/Layer_0006_4.png" id="8_dn6wp"]
+[ext_resource type="Texture2D" uid="uid://ww25vh6h6mrc" path="res://assets/Legacy-Fantasy - High Forest 2.3/Background/PNG/Background layers/Layer_0005_5.png" id="9_cflbo"]
+[ext_resource type="Texture2D" uid="uid://beiuhvwfh7365" path="res://assets/Legacy-Fantasy - High Forest 2.3/Background/PNG/Background layers/Layer_0004_Lights.png" id="10_4gaup"]
+[ext_resource type="Texture2D" uid="uid://2mocn0qdquqb" path="res://assets/Legacy-Fantasy - High Forest 2.3/Background/PNG/Background layers/Layer_0003_6.png" id="11_07ea3"]
+[ext_resource type="Texture2D" uid="uid://r5lbbvb86s1f" path="res://assets/Legacy-Fantasy - High Forest 2.3/Background/PNG/Background layers/Layer_0002_7.png" id="12_nq761"]
+[ext_resource type="Texture2D" uid="uid://t38djpbusmq" path="res://assets/Legacy-Fantasy - High Forest 2.3/Background/PNG/Background layers/Layer_0001_8.png" id="13_mtiyl"]
+[ext_resource type="PackedScene" uid="uid://ckoi2bs7alwus" path="res://scenes/player/player.tscn" id="14_pxijp"]
+[ext_resource type="Shader" uid="uid://celeu0mvojgro" path="res://scenes/game/screens/main_menu.gdshader" id="15_x4fae"]
+[ext_resource type="PackedScene" uid="uid://bnyyp8me8vtjc" path="res://scenes/game/stage_organ/next_stage.tscn" id="16_a3ivv"]
+[ext_resource type="PackedScene" uid="uid://c8dj0klo2odvc" path="res://scenes/none_player_character/npc/npc.tscn" id="17_edhmq"]
+[ext_resource type="Resource" uid="uid://c4dac7yitjemr" path="res://dialogue/stage7.dialogue" id="18_nbjja"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_pxijp"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dn6wp"]
+shader = ExtResource("15_x4fae")
+shader_parameter/shake_power = 0.5
+shader_parameter/shake_rate = 0.5
+shader_parameter/shake_speed = 5.0
+shader_parameter/shake_block_size = 30.5
+shader_parameter/shake_color_rate = 0.01
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_a3ivv"]
+shader = ExtResource("15_x4fae")
+shader_parameter/shake_power = 0.5
+shader_parameter/shake_rate = 0.5
+shader_parameter/shake_speed = 5.0
+shader_parameter/shake_block_size = 30.5
+shader_parameter/shake_color_rate = 0.01
+
+[sub_resource type="Animation" id="Animation_edhmq"]
+resource_name = "start"
+length = 2.0
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"start_dialog"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_nbjja"]
+_data = {
+&"start": SubResource("Animation_edhmq")
+}
+
+[node name="Stage7" type="Node2D"]
+script = ExtResource("1_okae6")
+stream = ExtResource("2_dn6wp")
+
+[node name="ParallaxBackground" parent="." instance=ExtResource("2_r2t2q")]
+
+[node name="SkyLayer" parent="ParallaxBackground" index="0"]
+position = Vector2(0, -2.00002)
+scale = Vector2(1.166, 1.166)
+motion_mirroring = Vector2(928, 0)
+
+[node name="Sprite2D" parent="ParallaxBackground/SkyLayer" index="0"]
+scale = Vector2(1.166, 1.166)
+texture = ExtResource("3_pxijp")
+
+[node name="SunLayer" parent="ParallaxBackground" index="1"]
+position = Vector2(0, -2.00002)
+scale = Vector2(1.166, 1.166)
+motion_mirroring = Vector2(928, 0)
+
+[node name="Sprite2D" parent="ParallaxBackground/SunLayer" index="0"]
+scale = Vector2(1.166, 1.166)
+texture = ExtResource("4_x4fae")
+
+[node name="CloudsLayer" parent="ParallaxBackground" index="2"]
+position = Vector2(0, -2.00002)
+scale = Vector2(1.166, 1.166)
+motion_mirroring = Vector2(928, 0)
+
+[node name="Sprite2D" parent="ParallaxBackground/CloudsLayer" index="0"]
+scale = Vector2(1.166, 1.166)
+texture = ExtResource("5_a3ivv")
+
+[node name="TreesBackLayer" parent="ParallaxBackground" index="3"]
+position = Vector2(0, -2.00002)
+scale = Vector2(1.166, 1.166)
+motion_mirroring = Vector2(928, 0)
+
+[node name="Sprite2D" parent="ParallaxBackground/TreesBackLayer" index="0"]
+scale = Vector2(1.166, 1.166)
+texture = ExtResource("6_edhmq")
+
+[node name="TreesFrontLayer" parent="ParallaxBackground" index="4"]
+position = Vector2(0, -2.00002)
+scale = Vector2(1.166, 1.166)
+motion_mirroring = Vector2(928, 0)
+
+[node name="Sprite2D" parent="ParallaxBackground/TreesFrontLayer" index="0"]
+scale = Vector2(1.166, 1.166)
+texture = ExtResource("7_nbjja")
+
+[node name="GroundLayer" parent="ParallaxBackground" index="5"]
+position = Vector2(0, -2.00002)
+scale = Vector2(1.166, 1.166)
+motion_mirroring = Vector2(928, 0)
+
+[node name="Sprite2D" parent="ParallaxBackground/GroundLayer" index="0"]
+scale = Vector2(1.166, 1.166)
+texture = ExtResource("8_dn6wp")
+
+[node name="GroundLayer2" type="ParallaxLayer" parent="ParallaxBackground"]
+position = Vector2(0, -2.00002)
+scale = Vector2(1.166, 1.166)
+motion_mirroring = Vector2(928, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/GroundLayer2"]
+scale = Vector2(1.166, 1.166)
+texture = ExtResource("9_cflbo")
+centered = false
+
+[node name="GroundLayer3" type="ParallaxLayer" parent="ParallaxBackground"]
+position = Vector2(0, -2.00002)
+scale = Vector2(1.166, 1.166)
+motion_mirroring = Vector2(928, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/GroundLayer3"]
+scale = Vector2(1.166, 1.166)
+texture = ExtResource("10_4gaup")
+centered = false
+
+[node name="GroundLayer4" type="ParallaxLayer" parent="ParallaxBackground"]
+position = Vector2(0, -2.00002)
+scale = Vector2(1.166, 1.166)
+motion_mirroring = Vector2(928, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/GroundLayer4"]
+scale = Vector2(1.166, 1.166)
+texture = ExtResource("11_07ea3")
+centered = false
+
+[node name="GroundLayer5" type="ParallaxLayer" parent="ParallaxBackground"]
+position = Vector2(0, -2.00002)
+scale = Vector2(1.166, 1.166)
+motion_mirroring = Vector2(928, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/GroundLayer5"]
+modulate = Color(0.3, 0.3, 0.5, 1)
+scale = Vector2(1.166, 1.166)
+texture = ExtResource("12_nq761")
+centered = false
+
+[node name="GroundLayer6" type="ParallaxLayer" parent="ParallaxBackground"]
+position = Vector2(0, -2.00002)
+scale = Vector2(1.166, 1.166)
+motion_mirroring = Vector2(928, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/GroundLayer6"]
+modulate = Color(2, 2, 2, 1)
+scale = Vector2(1.166, 1.166)
+texture = ExtResource("13_mtiyl")
+centered = false
+
+[node name="GroundLayer7" type="ParallaxLayer" parent="ParallaxBackground"]
+position = Vector2(0, -2.00002)
+scale = Vector2(1.166, 1.166)
+motion_mirroring = Vector2(928, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/GroundLayer7"]
+modulate = Color(0.3, 0.3, 0.5, 1)
+scale = Vector2(1.166, 1.166)
+texture = ExtResource("12_nq761")
+centered = false
+
+[node name="Player" parent="." instance=ExtResource("14_pxijp")]
+position = Vector2(254, 956)
+max_energy = 20.0
+energy_recover_speed = 2.5
+can_defend = true
+can_double_jump = true
+can_fly_kick = true
+can_air_atk = true
+can_laser = true
+can_dash = true
+
+[node name="Attack" parent="Player/Body" index="3"]
+atk = 20.0
+
+[node name="Health" parent="Player" index="4"]
+max_hp = 200.0
+can_recover_hp = true
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+position = Vector2(0, 8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(-2, 984)
+shape = SubResource("WorldBoundaryShape2D_pxijp")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="."]
+position = Vector2(-5, 0)
+rotation = 1.5708
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2"]
+position = Vector2(-2, 984)
+shape = SubResource("WorldBoundaryShape2D_pxijp")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="."]
+position = Vector2(1922, 0)
+rotation = -1.5708
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3"]
+position = Vector2(-2, 984)
+shape = SubResource("WorldBoundaryShape2D_pxijp")
+
+[node name="Npc" parent="." instance=ExtResource("17_edhmq")]
+npc_id = "1"
+dialogue_resource = ExtResource("18_nbjja")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_dn6wp")
+custom_minimum_size = Vector2(1920, 1080)
+offset_left = -2922.0
+offset_top = 7.0
+offset_right = -1002.0
+offset_bottom = 1087.0
+
+[node name="ColorRect2" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_a3ivv")
+custom_minimum_size = Vector2(1920, 1080)
+offset_left = 2909.0
+offset_top = 7.0
+offset_right = 4829.0
+offset_bottom = 1087.0
+
+[node name="NextStage" parent="." instance=ExtResource("16_a3ivv")]
+position = Vector2(5176, 1892)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_nbjja")
+}
+autoplay = "start"
+
+[node name="SpawnPoint" type="Node2D" parent="."]
+position = Vector2(1658, 957)
+
+[editable path="ParallaxBackground"]
+[editable path="Player"]
+[editable path="Player/Body/Attack"]
+[editable path="Player/Health"]
+[editable path="Player/Laser"]

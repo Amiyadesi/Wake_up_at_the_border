@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dedfeb85c588c"
+path="res://.godot/imported/Gravity Tyrant.mp3-3ab7fe24d939ed5c4811c08e30995729.mp3str"
+
+[deps]
+
+source_file="res://assets/Mp3/Gravity Tyrant.mp3"
+dest_files=["res://.godot/imported/Gravity Tyrant.mp3-3ab7fe24d939ed5c4811c08e30995729.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,60 @@
+GDRE Tools v1.0.0
+Windows 10.0.26100, Intel(R) Arc(TM) Graphics, opengl3
+Opening file: C:/Users/GT14/Downloads/base(2).apk
+Loaded 840 imported files
+Detected Engine Version: 4.4.1.stable
+Detected Bytecode Revision: 4.3.0-stable (77af6ca)
+Extracted 1767 files, no errors detected!
+Recreating plugin configs...
+WARNING: Conversion for Resource of type Resource and format dialogue not implemented for res://.godot/imported/stage0.dialogue-2a9f885ffa02b93851fb6cf349919401.tres
+   at: ImportExporter::report_unsupported_resource (modules\gdsdecomp\utility\import_exporter.cpp:1007)
+Saved project config.
+
+
+********************************EXPORT REPORT********************************
+
+Totals:                                 
+Decompiled scripts:                     117
+Failed scripts:                         0
+Imported resources for export session:  840
+Successfully converted:                 833
+Lossy:                                  14
+Rewrote metadata:                       716
+Non-importable conversions:             0
+Not converted:                          7
+Failed conversions:                     0
+-------------
+
+------
+
+The following files were not converted because support has not been implemented yet:
+res://.godot/imported/stage0.dialogue-2a9f885ffa02b93851fb6cf349919401.tres ( importer: dialogue_manager, type: Resource, format: ) to stage0.dialogue
+res://.godot/imported/stage1.dialogue-921f0e8eaac1e0fbd46c2ca728c4d311.tres ( importer: dialogue_manager, type: Resource, format: ) to stage1.dialogue
+res://.godot/imported/stage2.dialogue-8e6bef9cf567e3e8d63c653d6e0ae160.tres ( importer: dialogue_manager, type: Resource, format: ) to stage2.dialogue
+res://.godot/imported/stage3.dialogue-ee22762e9977e25468bf8a8d07c05e4a.tres ( importer: dialogue_manager, type: Resource, format: ) to stage3.dialogue
+res://.godot/imported/stage4.dialogue-ab3d2ef2630edc39e4ebd2f1b474297f.tres ( importer: dialogue_manager, type: Resource, format: ) to stage4.dialogue
+res://.godot/imported/stage5.dialogue-38cd4444d0acc4997653e0b0f6b92e6c.tres ( importer: dialogue_manager, type: Resource, format: ) to stage5.dialogue
+res://.godot/imported/stage7.dialogue-26cafba8d1abc619b2443e7cb44b6ca8.tres ( importer: dialogue_manager, type: Resource, format: ) to stage7.dialogue
+
+
+
+---------------------------------IMPORTANT NOTES----------------------------------
+
+
+Unsupported Resources Detected:
+The following resource types were detected in the project that conversion is not implemented for yet.
+See Export Report to see which resources were not exported.
+You will still be able to edit the project in the editor regardless.
+ - Resource Type: Resource, Format: dialogue (non-standard resource)
+
+
+
+------------------------------------------------------------------------------------
+
+Use Godot editor version 4.4.1.stable to edit the project.
+Note: the project may be using a custom version of Godot. Detection for this has not been implemented yet.
+If you find that you have many non-import errors upon opening the project 
+(i.e. scripts or shaders have many errors), use the original game's binary as the export template.
+
+*******************************************************************************
+

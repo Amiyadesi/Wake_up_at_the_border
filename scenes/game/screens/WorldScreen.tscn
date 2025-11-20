@@ -1,0 +1,40 @@
+[gd_scene load_steps=7 format=3 uid="uid://dhdyeviq4eckd"]
+
+[ext_resource type="Script" uid="uid://dnv6ir3mawnns" path="res://scenes/game/screens/WorldScreen.gd" id="1_1lhqx"]
+[ext_resource type="PackedScene" uid="uid://c0nmxakl2kmdy" path="res://scenes/game/stage_organ/killzone.tscn" id="2_j5a8o"]
+[ext_resource type="PackedScene" uid="uid://drtusjn51jnub" path="res://components/virtual_joypad.tscn" id="2_m72ex"]
+[ext_resource type="PackedScene" uid="uid://bflnmqlc1cer2" path="res://components/setting_component.tscn" id="3_dfk5k"]
+[ext_resource type="Script" uid="uid://dibdf53poydqh" path="res://scenes/game/screens/camera_2d.gd" id="4_hd6rl"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_dfk5k"]
+
+[node name="WorldScreen" type="Node"]
+script = ExtResource("1_1lhqx")
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="."]
+layer = 0
+
+[node name="VirtualJoypad" parent="CanvasLayer2" instance=ExtResource("2_m72ex")]
+z_index = -100
+mouse_filter = 1
+
+[node name="killzone" parent="." instance=ExtResource("2_j5a8o")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killzone"]
+position = Vector2(0, 1080)
+shape = SubResource("WorldBoundaryShape2D_dfk5k")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+process_mode = 3
+layer = 3
+
+[node name="SettingComponent" parent="CanvasLayer" instance=ExtResource("3_dfk5k")]
+visible = false
+z_index = 100
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(1.6, 1.6)
+limit_top = 0
+limit_bottom = 1070
+position_smoothing_enabled = true
+script = ExtResource("4_hd6rl")
